@@ -21,7 +21,7 @@
 - 望远镜参数面板 + 设备预设
 - FOV 画幅框渲染 + 实时更新
 
-详见 [[Phase-1]]
+详见 [Phase 1](Phase-1)
 
 ### Phase 2：匹配引擎 + 目标推荐
 
@@ -32,7 +32,7 @@
 - MCP 工具 `get_telescope_targets`
 - 前端推荐列表 + Aladin catalog 叠加
 
-详见 [[Phase-2]]
+详见 [Phase 2](Phase-2)
 
 ### Phase 3：与 SPF 功能融合
 
@@ -47,7 +47,7 @@
 
 ## 架构决策
 
-详见 [[Architecture]]
+详见 [Architecture](Architecture)
 
 5 项全局决策已确定：
 1. 匹配引擎放 **mcp-stargazing** telescope 工具域
@@ -58,7 +58,7 @@
 
 ## 技术设计
 
-详见 [[Technical-Design]]
+详见 [Technical Design](Technical-Design)
 
 - 望远镜配置模型 + 派生光学参数计算
 - 匹配算法四阶段管线

@@ -1,10 +1,10 @@
 ## 导航
 
-- [[Home|主页]]
-- [[Architecture|架构决策]]
-- [[Phase-1|Phase 1：可视化]]
-- [[Phase-2|Phase 2：匹配引擎]]
-- [[Technical-Design|技术设计]]
+- [主页](Home)
+- [架构决策](Architecture)
+- [Phase 1：可视化](Phase-1)
+- [Phase 2：匹配引擎](Phase-2)
+- [技术设计](Technical-Design)
 
 ## 外部链接
 
