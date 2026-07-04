@@ -14,15 +14,46 @@
 | 2.4 | 前端对接 | Aladin `addCatalog()` + 推荐列表 + 详情 popup |
 | 2.5 | 表面亮度计算 | 圆形近似，后续升级椭圆轮廓 |
 
-## 核心数据缺口
+## 核心数据缺口 — SIMBAD 调研 ✅
 
 ### 天体角直径
 
-`objects.json` 当前无角直径字段。混合方案：
+**SIMBAD `galdim_*` 字段对所有类型天体有效**（不限于星系）：
 
-- **Tier 1（预 enrich）**：Messier 110 + 亮 NGC 星系/星云 ~200 个
-  - 数据源：VizieR（LEDA/HyperLeda）+ SIMBAD 批量查询
-- **Tier 2（按需）**：其余 ~9,800 个天体，SIMBAD 实时查询
+| 字段 | 含义 | 单位 |
+|------|------|------|
+| `galdim_majaxis` | 长轴角直径 | arcmin |
+| `galdim_minaxis` | 短轴角直径 | arcmin |
+| `galdim_angle` | 位置角 (PA) | degree |
+
+**实测覆盖率**（2026-07-04）：
+
+| 对象 | 类型 | majaxis | minaxis | PA |
+|------|------|---------|---------|-----|
+| M31 | Galaxy | 199.5' | 70.8' | 35° |
+| M42 | HII Nebula | 66.0' | 66.0' | 90° |
+| M13 | Globular Cluster | 33.0' | 33.0' | — |
+| M45 | Open Cluster | 76.9' | 76.9' | — |
+| M57 | Planetary Nebula | 1.2' | 1.2' | 90° |
+| M1 | Supernova Remnant | 7.0' | 5.0' | — |
+| M51 | Galaxy | 9.0' | 7.8' | 28° |
+| M27 | Planetary Nebula | 6.7' | 6.7' | 90° |
+| M33 | Galaxy | 60.3' | 35.5' | 22° |
+| NGC 7000 | Emission Nebula | — | — | 无数据 |
+
+**9/10 有数据**，仅超大不规则天体（如北美洲星云）缺失。
+
+### Phase 2 实现策略
+
+```
+Simbad.add_votable_fields('galdim_majaxis', 'galdim_minaxis', 'galdim_angle')
+```
+
+- **批量 enrich**：对 objects.json 中 ~10,000 个天体批量查询 SIMBAD
+  - 预计 ~90% 有有效数据
+  - 无数据天体标记 `angular_size=null`，匹配时回退到类型估算
+- **本地缓存**：enrich 后的结果写入新字段（`angular_size_maj_arcmin`、`angular_size_min_arcmin`、`angular_size_pa_deg`）
+- **按需补查**：新增天体（用户搜索 SIMBAD 解析的）实时查询
 
 ### 表面亮度
 
@@ -30,7 +61,7 @@
 ```
 SB = m + 2.5 × log₁₀(area)   [mag/arcmin²]
 ```
-依赖角直径先解决。
+有长轴/短轴后可直接计算椭圆面积，精度优于圆形近似。
 
 ## 匹配管线
 
