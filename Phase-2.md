@@ -40,11 +40,14 @@ def match_telescope_targets(
 ```
 
 内部流程：
-1. `filter_candidates_by_lst()` 粗筛（LST ±8h）
-2. `score_deep_sky_objects()` 基础评分（高度角+月光）
-3. 设备过滤（星等 vs 极限星等硬过滤；太大 → 不排除，标记 mosaic_recommended）
-4. 综合评分：FOV适配 40% + 表面亮度 30% + 滤镜匹配 20% + 高度角 10%
-5. 返回 Top N，含 `ra`/`dec` 字段供 Aladin 渲染
+1. 民用昏影/晨曦时间网格搜索（太阳 < -6°）
+2. `filter_candidates_by_lst()` 粗筛（民用子夜 LST ±8h）
+3. `score_deep_sky_objects()` 基础评分（高度角+月光，以民用子夜为基准）
+4. 晨曦高度角硬过滤（目标在晨曦时 ≥ 20°）
+5. 设备过滤（星等 vs 极限星等硬过滤；FOV 填充率 < 0.1 硬过滤）
+6. 综合评分：FOV适配 40% + 表面亮度 30% + 滤镜匹配 20% + 高度角 10%
+7. 按晨曦高度角升序排列（越低 = 越早落下 = 优先拍摄），FOV 适配分平局决胜
+8. 返回 Top N，含 `ra`/`dec`、高度角曲线、观测时段等字段
 
 ## 2.3 MCP 工具 ✅
 
@@ -74,7 +77,7 @@ async def get_telescope_targets(
 SPF 前端实现：
 - **后端**：`POST /api/telescope/targets` → 调用 core `match_telescope_targets()`
 - **匹配按钮**：望远镜面板内 "🎯 匹配拍摄目标"
-- **结果卡片**：排名、名称、类型、FOV适配、滤镜匹配、综合评分
+- **结果卡片**：排名、名称、类型、FOV适配、滤镜匹配、综合评分、晨曦高度角
 - **Aladin 跳转**：点击卡片 → `gotoRaDec()` 跳转星图
 - **Aladin 叠加**：推荐目标黄色十字标记
 - **可折叠面板**：配置区 + 结果区均可折叠
@@ -102,6 +105,7 @@ SPF 前端实现：
 |------|-----|------|
 | stargazing-core | [#4](https://github.com/StarGazer1995/stargazing-core/pull/4) | ✅ merged |
 | stargazing-core | [#6](https://github.com/StarGazer1995/stargazing-core/pull/6) | ✅ merged |
+| stargazing-core | [#7](https://github.com/StarGazer1995/stargazing-core/pull/7) | ✅ merged — dusk/dawn 时间基准改进 |
 | mcp-stargazing | [#44](https://github.com/StarGazer1995/mcp-stargazing/pull/44) | ✅ merged |
-| mcp-stargazing | [#45](https://github.com/StarGazer1995/mcp-stargazing/pull/45) | 待 review |
-| SPF | [#77](https://github.com/StarGazer1995/stargazing-place-finder/pull/77) | 待 review |
+| mcp-stargazing | [#45](https://github.com/StarGazer1995/mcp-stargazing/pull/45) | ✅ merged — catalog RA fix |
+| SPF | [#77](https://github.com/StarGazer1995/stargazing-place-finder/pull/77) | ✅ merged |

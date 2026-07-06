@@ -58,6 +58,8 @@
 |------|-----|------|
 | stargazing-core#4 | 匹配管线 | ✅ merged |
 | stargazing-core#6 | catalog RA 修复 | ✅ merged |
+| stargazing-core#7 | dusk/dawn 时间基准改进 | ✅ merged |
+| stargazing-core#8 | 消除不可达异常处理 + 100% diff-cover | ✅ merged |
 | mcp-stargazing#44 | MCP 工具 | ✅ merged |
-| mcp-stargazing#45 | catalog RA fix | 待 review |
-| SPF#77 | 前端集成 | 待 review |
+| mcp-stargazing#45 | catalog RA fix | ✅ merged |
+| SPF#77 | 前端集成 | ✅ merged |
