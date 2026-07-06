@@ -1,12 +1,10 @@
 # 望远镜天体匹配推荐 — 功能设计 Wiki
 
-> 状态：**Phase 1 ✅ 已完成，Phase 2 ✅ 已完成** | 2026-07-06
+> 状态：**Phase 1 ✅  Phase 2 ✅  Phase 3 ← 当前** | 2026-07-06
 
 ## 动机
 
-现有系统能够找到好的观星地点、推荐当晚适合观看的天体（星等/高度角/月光），但推荐都是 **"肉眼/通用"视角** —— 不考虑用户的具体设备。
-
-一台 80mm 折射镜 + APS-C 相机，和一台 14" SCT + 全画幅冷冻相机，适合拍摄的目标完全不同。
+现有系统能够找到好的观星地点、推荐当晚适合观看的天体，但推荐都是 **"肉眼/通用"视角** —— 不考虑用户的具体设备。
 
 **核心问题**：给定我的望远镜/相机配置，今晚在这个地点适合拍哪些天体？
 
@@ -37,47 +35,29 @@
 
 详见 [Phase 2](Phase-2)
 
-### Phase 3：与 SPF 功能融合
+### Phase 3：与 SPF 功能融合 ← 当前
 
-- 地点 → 目标串联
-- 反向查询（目标 → 适合拍摄的地点）
-- 天气 + 月相接入
+> 打通"找地点"和"找目标"两个核心流程
+
+| # | 任务 |
+|---|------|
+| 3.1 | 地点 → 目标串联（分析结果→一键匹配） |
+| 3.2 | 反向查询（目标→找低光污染地点） |
+| 3.3 | 天气接入（标注可见时段） |
+| 3.4 | 月相叠加（辅助判断拍摄窗口） |
+
+详见 [Phase 3](Phase-3)
 
 ### Phase 4：专业增强
 
-- 马赛克规划、曝光计算器、多晚规划
-- MCP 工具暴露、配置持久化
-
-## 架构决策
-
-详见 [Architecture](Architecture)
-
-1. 匹配逻辑放 **stargazing-core** `_filtering.py`，MCP 做工具包装
-2. ✅ **已有共享包** — `stargazing-core` 提供 models、catalog、filtering、telescope 配置
-3. 可视化用 **Aladin Lite v3**
-4. 前端 **地图 ↔ 星图切换**
-5. Phase 1 ✅ 已完成
-
-## 已就绪的 stargazing-core 能力
-
-| 能力 | 位置 |
-|------|------|
-| `match_telescope_targets()` — 匹配管线 | `_filtering.py` |
-| `TelescopeConfig` / `TelescopeOptics` / 23 预设 | `_telescope.py` |
-| `DeepSkyCatalog` — 10,859 天体 + 99.3% 角直径 | `_catalog.py` |
-| `filter_candidates_by_lst()` / `score_deep_sky_objects()` | `_filtering.py` |
-| `calculate_moon_info()` / `get_moon_altaz()` | `_moon.py` |
-| `get_visible_planets()` | `_planets.py` |
-| `GeoPoint`, `GeoBounds`, `TimeInfo` | `_geo.py` |
-| `CelestialPosition`, `MoonInfo`, `RiseSet`, `VisiblePlanet` | `_celestial_models.py` |
-| `PaginatedResult[T]` | `_pagination.py` |
+- 马赛克规划、曝光计算器、多晚规划、配置持久化
 
 ## 相关 PR
 
-| 项目 | PR | 内容 |
+| 项目 | PR | 状态 |
 |------|-----|------|
-| stargazing-core | [#4](https://github.com/StarGazer1995/stargazing-core/pull/4) | 匹配管线 |
-| stargazing-core | [#6](https://github.com/StarGazer1995/stargazing-core/pull/6) | catalog RA 修复 |
-| mcp-stargazing | [#44](https://github.com/StarGazer1995/mcp-stargazing/pull/44) | MCP 工具 |
-| mcp-stargazing | [#45](https://github.com/StarGazer1995/mcp-stargazing/pull/45) | catalog 修复 |
-| SPF | [#77](https://github.com/StarGazer1995/stargazing-place-finder/pull/77) | 前端集成 |
+| stargazing-core#4 | 匹配管线 | ✅ merged |
+| stargazing-core#6 | catalog RA 修复 | ✅ merged |
+| mcp-stargazing#44 | MCP 工具 | ✅ merged |
+| mcp-stargazing#45 | catalog RA fix | 待 review |
+| SPF#77 | 前端集成 | 待 review |
