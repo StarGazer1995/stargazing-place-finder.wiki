@@ -37,14 +37,14 @@
 
 ### Phase 3：与 SPF 功能融合 ← 当前
 
-> 打通"找地点"和"找目标"两个核心流程
+> 打通"找地点"和"找目标"两个核心流程 | 方案已定
 
-| # | 任务 |
-|---|------|
-| 3.1 | 地点 → 目标串联（分析结果→一键匹配） |
-| 3.2 | 反向查询（目标→找低光污染地点） |
-| 3.3 | 天气接入（标注可见时段） |
-| 3.4 | 月相叠加（辅助判断拍摄窗口） |
+| # | 任务 | 状态 |
+|---|------|------|
+| 3.1 | 地点 → 目标串联（分析结果→一键匹配） | ✅ 方案已定 |
+| 3.2 | ~~反向查询~~ | ❌ 砍掉 |
+| 3.3 | 天气服务下沉 + 展示 | ⏸️ Pending |
+| 3.4 | 月相叠加（辅助判断拍摄窗口） | ✅ 方案已定 |
 
 详见 [Phase 3](Phase-3)
 
@@ -59,7 +59,7 @@
 | stargazing-core#4 | 匹配管线 | ✅ merged |
 | stargazing-core#6 | catalog RA 修复 | ✅ merged |
 | stargazing-core#7 | dusk/dawn 时间基准改进 | ✅ merged |
-| stargazing-core#8 | 消除不可达异常处理 + 100% diff-cover | ✅ merged |
 | mcp-stargazing#44 | MCP 工具 | ✅ merged |
 | mcp-stargazing#45 | catalog RA fix | ✅ merged |
+| mcp-stargazing#46 | 移除 .code-workspace 跟踪 | ✅ merged |
 | SPF#77 | 前端集成 | ✅ merged |
