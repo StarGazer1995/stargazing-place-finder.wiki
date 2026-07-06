@@ -1,95 +1,81 @@
 # Phase 2：匹配引擎 + 目标推荐
 
 > **目标**：输入设备+地点+时间 → 排序后的推荐拍摄目标列表
-> **依赖**：Phase 1 完成
-> **放置**：mcp-stargazing 新增 `src/functions/telescope/impl.py`
+> **依赖**：Phase 1 ✅ 完成
+> **架构**：匹配逻辑在 `stargazing-core._filtering`，MCP `telescope/impl.py` 做工具包装
 
 ## 任务分解
 
-| # | 任务 | 说明 |
-|---|------|------|
-| 2.1 | 天体角直径数据 enrich | 混合方案：Messier 110 全量 + 亮 NGC ~200，其余 SIMBAD 按需 |
-| 2.2 | 匹配管线 | 候选粗筛 → 设备过滤 → 综合评分 → Top N |
-| 2.3 | MCP 工具 | `get_telescope_targets` → SPF HTTP + AI MCP 双用 |
-| 2.4 | 前端对接 | Aladin `addCatalog()` + 推荐列表 + 详情 popup |
-| 2.5 | 表面亮度计算 | 圆形近似，后续升级椭圆轮廓 |
+| # | 任务 | 状态 | 说明 |
+|---|------|------|------|
+| 2.1 | 天体角直径数据 enrich | ✅ 已完成 | SIMBAD `galdim_*` 批量查询完成。core `objects.json`：11,025 天体，10,951（99.3%）有角直径数据 |
+| 2.2 | 匹配管线 | 待实现 | core `_filtering.py` 新增 `match_telescope_targets()`：候选粗筛 → 设备过滤 → 综合评分 → Top N |
+| 2.3 | MCP 工具 | 待实现 | `get_telescope_targets` → SPF HTTP + AI MCP 双用 |
+| 2.4 | 前端对接 | 后续 | Aladin `addCatalog()` + 推荐列表 + 详情 popup |
+| 2.5 | 表面亮度计算 | 待实现 | 椭圆面积公式（已有长轴/短轴数据） |
 
-## 核心数据缺口 — SIMBAD 调研 ✅
+## 2.1 天体角直径 ✅ 已完成
 
-### 天体角直径
+**数据位置**：`stargazing-core/src/stargazing_core/data/objects.json`
 
-**SIMBAD `galdim_*` 字段对所有类型天体有效**（不限于星系）：
-
-| 字段 | 含义 | 单位 |
-|------|------|------|
-| `galdim_majaxis` | 长轴角直径 | arcmin |
-| `galdim_minaxis` | 短轴角直径 | arcmin |
-| `galdim_angle` | 位置角 (PA) | degree |
-
-**实测覆盖率**（2026-07-04）：
-
-| 对象 | 类型 | majaxis | minaxis | PA |
-|------|------|---------|---------|-----|
-| M31 | Galaxy | 199.5' | 70.8' | 35° |
-| M42 | HII Nebula | 66.0' | 66.0' | 90° |
-| M13 | Globular Cluster | 33.0' | 33.0' | — |
-| M45 | Open Cluster | 76.9' | 76.9' | — |
-| M57 | Planetary Nebula | 1.2' | 1.2' | 90° |
-| M1 | Supernova Remnant | 7.0' | 5.0' | — |
-| M51 | Galaxy | 9.0' | 7.8' | 28° |
-| M27 | Planetary Nebula | 6.7' | 6.7' | 90° |
-| M33 | Galaxy | 60.3' | 35.5' | 22° |
-| NGC 7000 | Emission Nebula | — | — | 无数据 |
-
-**9/10 有数据**，仅超大不规则天体（如北美洲星云）缺失。
-
-### Phase 2 实现策略
+字段：`angular_size_maj_arcmin`、`angular_size_min_arcmin`、`angular_size_pa_deg`
 
 ```
-Simbad.add_votable_fields('galdim_majaxis', 'galdim_minaxis', 'galdim_angle')
+Total:     11,025
+With size: 10,951 (99.3%)
+Without:      74 (0.7%) — 全部为脏数据 (type=err/?/空)
 ```
 
-- **批量 enrich**：对 objects.json 中 ~10,000 个天体批量查询 SIMBAD
-  - 预计 ~90% 有有效数据
-  - 无数据天体标记 `angular_size=null`，匹配时回退到类型估算
-- **本地缓存**：enrich 后的结果写入新字段（`angular_size_maj_arcmin`、`angular_size_min_arcmin`、`angular_size_pa_deg`）
-- **按需补查**：新增天体（用户搜索 SIMBAD 解析的）实时查询
+无角直径的天体通过 `get_angular_size_fallback()` 按类型估算。
 
-### 表面亮度
-
-累积星等 ≠ 可视亮度。展源（星系、星云）需要表面亮度：
-```
-SB = m + 2.5 × log₁₀(area)   [mag/arcmin²]
-```
-有长轴/短轴后可直接计算椭圆面积，精度优于圆形近似。
-
-## 匹配管线
+## 2.2 匹配管线（待实现）
 
 ```
-位置+时间 → 候选粗筛 (LST ±6h, 高度角>20°, 排除月光)
-         → 设备过滤 (角直径 vs 画幅, 星等 vs 口径, 滤镜 vs 类型)
-         → 综合评分 (画幅占比40% + 表面亮度30% + 滤镜匹配20% + 高度角10%)
+位置+时间 → 候选粗筛（复用 filter_candidates_by_lst）
+         → 设备过滤
+             角直径 vs 画幅（10%-60% 最优）
+             星等 vs 极限星等
+             滤镜 vs 类型（Hα→发射星云, OIII→行星状星云）
+         → 综合评分
+             画幅占比 40%
+             表面亮度 30%
+             滤镜匹配 20%
+             高度角 10%
          → Top N 输出
 ```
 
-## 评分维度
+### 已有能力（来自 stargazing-core）
 
-### 画幅匹配度
+| 函数 | 用途 |
+|------|------|
+| `filter_candidates_by_lst(raw_objects, lst_deg)` | LST ±8h 粗筛 |
+| `score_deep_sky_objects(candidates, time, observer, moon_coord, illum)` | 基础评分（高度角+月光+catalog） |
+| `DeepSkyCatalog` / `load_objects()` | 11,025 天体目录 |
+| `TelescopeConfig.compute_optics()` | FOV、极限星等、采样率、Dawes 极限 |
 
-天体占画面 10%-60% → 最优；<10% → 太小扣分；>100% → 超出画幅
+### 需新增
 
-### 滤镜匹配度
+在 core `_filtering.py` 新增 `match_telescope_targets()`：
 
-| 天体类型 | LRGB | Hα | OIII | SII |
-|----------|------|----|------|-----|
-| 星系 | ★★★ | ★ | — | — |
-| 发射星云 | ★★ | ★★★ | ★★★ | ★★ |
-| 行星状星云 | ★ | — | ★★★ | — |
-| 球状星团 | ★★★ | — | — | — |
-| 疏散星团 | ★★★ | — | — | — |
-| 超新星遗迹 | ★ | ★★ | ★★★ | ★★ |
+```python
+def match_telescope_targets(
+    config: TelescopeConfig,
+    observer: EarthLocation,
+    time: Time,
+    moon_altaz: tuple[float, float],
+    moon_illum: float,
+    limit: int = 20,
+) -> list[dict]:
+    """Recommend astrophotography targets for a telescope setup."""
+    # 1. 粗筛
+    # 2. 设备过滤（画幅/星等/滤镜）
+    # 3. 综合评分
+    # 4. 返回 Top N
+```
 
-## MCP 工具
+## 2.3 MCP 工具（待实现）
+
+`mcp-stargazing/src/functions/telescope/impl.py`：
 
 ```python
 @mcp.tool()
@@ -104,7 +90,7 @@ async def get_telescope_targets(
     """Recommend astrophotography targets for a telescope setup."""
 ```
 
-直接 import 本地 `celestial.py`，无需共享包。
+调用 core 的 `match_telescope_targets()`，组装返回结果。
 
 ## 输出模型
 
@@ -125,3 +111,20 @@ class TelescopeTarget:
     recommended_sub_exposure_s: int | None
     recommended_total_integration_min: int | None
 ```
+
+## 评分维度
+
+### 画幅匹配度
+
+天体占画面 10%-60% → 最优；<10% → 太小扣分；>100% → 超出画幅
+
+### 滤镜匹配度
+
+| 天体类型 | LRGB | Hα | OIII | SII |
+|----------|------|----|------|-----|
+| 星系 | ★★★ | ★ | — | — |
+| 发射星云 | ★★ | ★★★ | ★★★ | ★★ |
+| 行星状星云 | ★ | — | ★★★ | — |
+| 球状星团 | ★★★ | — | — | — |
+| 疏散星团 | ★★★ | — | — | — |
+| 超新星遗迹 | ★ | ★★ | ★★★ | ★★ |
