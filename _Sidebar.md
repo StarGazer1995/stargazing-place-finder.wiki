@@ -5,7 +5,7 @@
 - [Phase 1：可视化](Phase-1)
 - [Phase 2：匹配引擎](Phase-2)
 - [Phase 3：功能融合](Phase-3)
-- [Phase 4：观星计划](Phase-4)
+- [Phase 4：拍摄计划 + 马赛克](Phase-4)
 - [技术设计](Technical-Design)
 
 ## 外部链接
