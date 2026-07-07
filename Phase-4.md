@@ -1,8 +1,8 @@
-# Phase 4：自动拍摄计划 + 马赛克规划 🚧
+# Phase 4：自动拍摄计划 + 马赛克规划 ✅
 
 > **目标**：基于 match_telescope_targets 结果，自动生成当晚的时序拍摄计划 + 大天体拼接网格
 > **依赖**：Phase 3 ✅ 完成
-> **状态**：拍摄计划 ✅ 完成，马赛克规划 🚧 PR #82 (2026-07-07)
+> **状态**：✅ 完成 (2026-07-07)
 
 ## 核心概念
 
@@ -17,7 +17,7 @@
 | 4.1 | 拍摄计划引擎 | stargazing-core | ✅ 完成 | [#10](https://github.com/StarGazer1995/stargazing-core/pull/10) |
 | 4.2 | MCP 工具暴露 | mcp-stargazing | ✅ 完成 | [#48](https://github.com/StarGazer1995/mcp-stargazing/pull/48) |
 | 4.3 | SPF 时间线 UI | SPF 前端 | ✅ 完成 | [#81](https://github.com/StarGazer1995/stargazing-place-finder/pull/81) |
-| 4.4 | 马赛克规划 | core + SPF | 🚧 PR | core [#11](https://github.com/StarGazer1995/stargazing-core/pull/11), SPF [#82](https://github.com/StarGazer1995/stargazing-place-finder/pull/82) |
+| 4.4 | 马赛克规划 | core + SPF | ✅ 完成 | core [#11](https://github.com/StarGazer1995/stargazing-core/pull/11), SPF [#82](https://github.com/StarGazer1995/stargazing-place-finder/pull/82) |
 | 4.5 | 配置持久化 | SPF 前端 | ⬜ | — |
 | 4.6 | 曝光计算器 | core | ⬜ | — |
 
@@ -40,7 +40,7 @@ stargazing-core 新增 `generate_shooting_schedule()`（`_shooting_plan.py`）�
 - 月相影响标注（月落延迟、窄带建议、未分配时间）
 - 高度角 chart 增加动态适合度分数曲线（绿色虚线，右侧 Y 轴）
 
-## 4.4 马赛克规划 🚧
+## 4.4 马赛克规划 ✅
 
 ### 后端（stargazing-core #11）
 

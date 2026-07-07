@@ -1,6 +1,6 @@
 # 望远镜天体匹配推荐 — 功能设计 Wiki
 
-> 状态：**Phase 1 ✅  Phase 2 ✅  Phase 3 ✅  Phase 4 🚧** | 2026-07-07
+> 状态：**Phase 1 ✅  Phase 2 ✅  Phase 3 ✅  Phase 4 ✅** | 2026-07-07
 
 ## 动机
 
@@ -48,7 +48,7 @@
 
 详见 [Phase 3](Phase-3)
 
-### Phase 4：拍摄计划 + 马赛克规划 🚧
+### Phase 4：拍摄计划 + 马赛克规划 ✅
 
 > 单晚拍摄排程 + 大天体拼接网格
 
@@ -57,7 +57,7 @@
 | 4.1 | 拍摄计划引擎 | ✅ | core [#10](https://github.com/StarGazer1995/stargazing-core/pull/10) |
 | 4.2 | MCP 工具 | ✅ | mcp-stargazing |
 | 4.3 | SPF 计划 UI | ✅ | SPF [#81](https://github.com/StarGazer1995/stargazing-place-finder/pull/81) |
-| 4.4 | 马赛克规划 | 🚧 | core [#11](https://github.com/StarGazer1995/stargazing-core/pull/11), SPF [#82](https://github.com/StarGazer1995/stargazing-place-finder/pull/82) |
+| 4.4 | 马赛克规划 | ✅ | core [#11](https://github.com/StarGazer1995/stargazing-core/pull/11), SPF [#82](https://github.com/StarGazer1995/stargazing-place-finder/pull/82) |
 | 4.5 | 配置持久化 | ⬜ | — |
 | 4.6 | 曝光计算器 | ⬜ | — |
 
@@ -68,10 +68,10 @@
 | 项目 | PR | 状态 |
 |------|-----|------|
 | stargazing-core#10 | 匹配管线 97× 性能优化 | ✅ merged |
-| stargazing-core#11 | 马赛克网格计算 | 🚧 open |
+| stargazing-core#11 | 马赛克网格计算 | ✅ merged |
 | mcp-stargazing#47 | 适配 core 月相返回结构 | ✅ merged |
 | mcp-stargazing#48 | get_shooting_plan MCP 工具 | ✅ merged |
 | SPF#77 | 望远镜前端集成 | ✅ merged |
 | SPF#80 | Phase 3.1 + 3.4 前端 | ✅ merged |
 | SPF#81 | Phase 4 拍摄计划 UI | ✅ merged |
-| SPF#82 | Phase 4 马赛克规划 UI | 🚧 open |
+| SPF#82 | Phase 4 马赛克规划 UI | ✅ merged |
