@@ -67,13 +67,13 @@
 
 > 后端代理渲染 Open-Meteo 天气数据 → Leaflet 图层
 
-| # | 任务 | 状态 |
-|---|------|------|
-| 5.1 | 引入 `omfiles` Python 依赖 | ⬜ |
-| 5.2 | 后端天气瓦片渲染器 `weather_tile_renderer.py` | ⬜ |
-| 5.3 | API 路由 `/api/weather/tiles/{z}/{x}/{y}.png` | ⬜ |
-| 5.4 | 前端云量图层 + 变量/时间控件 | ⬜ |
-| 5.5 | MCP 工具 `get_weather_map_tiles` | ⬜ |
+| # | 任务 | 位置 | 状态 |
+|---|------|------|------|
+| 5.1 | 新增 `_weather.py`：OmWeatherReader + 渲染 + 缓存 | **stargazing-core** | ⬜ |
+| 5.2 | 新增 `/api/weather/tiles/{z}/{x}/{y}.png` 路由 | SPF | ⬜ |
+| 5.3 | 前端云量图层 + 图层切换控件 | SPF | ⬜ |
+| 5.4 | MCP 工具 `get_spatial_weather_data` | mcp-stargazing | ⬜ |
+| 5.5 | 云量数据融入 `get_best_stargazing_plan` | mcp-stargazing | ⬜ |
 
 详见 [Phase 5](Phase-5-Weather-Tiles)
 
