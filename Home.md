@@ -1,6 +1,6 @@
 # 望远镜天体匹配推荐 — 功能设计 Wiki
 
-> 状态：**Phase 1 ✅  Phase 2 ✅  Phase 3 ✅  Phase 4 ✅** | 2026-07-07
+> 状态：**Phase 1 ✅  Phase 2 ✅  Phase 3 ✅  Phase 4 ✅  Phase 5 📋** | 2026-07-09
 
 ## 动机
 
@@ -62,6 +62,20 @@
 | 4.6 | 曝光计算器 | ⬜ | — |
 
 详见 [Phase 4](Phase-4)
+
+### Phase 5：天气云量瓦片叠加 📋
+
+> 后端代理渲染 Open-Meteo 天气数据 → Leaflet 图层
+
+| # | 任务 | 状态 |
+|---|------|------|
+| 5.1 | 引入 `omfiles` Python 依赖 | ⬜ |
+| 5.2 | 后端天气瓦片渲染器 `weather_tile_renderer.py` | ⬜ |
+| 5.3 | API 路由 `/api/weather/tiles/{z}/{x}/{y}.png` | ⬜ |
+| 5.4 | 前端云量图层 + 变量/时间控件 | ⬜ |
+| 5.5 | MCP 工具 `get_weather_map_tiles` | ⬜ |
+
+详见 [Phase 5](Phase-5-Weather-Tiles)
 
 ## 相关 PR
 
