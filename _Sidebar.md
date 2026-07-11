@@ -1,5 +1,6 @@
 ## 导航
 
+- [📋 项目管理面板](Project-Dashboard)
 - [主页](Home)
 - [架构决策](Architecture)
 - [Phase 1：可视化](Phase-1)
