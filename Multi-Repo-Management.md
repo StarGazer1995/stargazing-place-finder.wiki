@@ -1,6 +1,7 @@
 # 多仓库管理方案
 
-> **状态**: Draft · **日期**: 2026-07-11  
+> **状态**: Draft · **日期**: 2026-07-13  
+> 📋 相关任务在 [Notion 项目看板](https://app.notion.com/p/39ab3b0281c481e684d0dbc5ecd41805) → 筛选 `Module = MCP_server` + `Type = 📝 Docs`  
 > 完整版参见: [`docs/multi_repo_management.md`](https://github.com/StarGazer1995/stargazing-place-finder/blob/main/docs/multi_repo_management.md)
 
 ## 三个仓库的依赖关系

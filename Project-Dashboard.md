@@ -1,6 +1,8 @@
 # 项目管理面板 — Stargazing 项目族
 
-> **最后更新**: 2026-07-11 · 状态图例: ✅ 完成 ⬜ 待开始 🔵 进行中 ⏸️ 暂停 ❌ 砍掉
+> **最后更新**: 2026-07-13 · 状态图例: ✅ 完成 ⬜ 待开始 🔵 进行中 ⏸️ 暂停 ❌ 砍掉
+>
+> 📋 **Notion 任务看板**: [打开 Notion](https://app.notion.com/p/39ab3b0281c481e684d0dbc5ecd41805) — 76 个任务，含 Kanban/Table 视图
 
 ---
 
@@ -217,9 +219,10 @@ Bug 修复              ★ 看位置            ★ 看位置                  
 
 ## 五、前端重构任务板
 
-> 完整计划: [前端重构计划](Frontend-Refactoring-Plan)
+> 完整计划: [前端重构计划](Frontend-Refactoring-Plan)  
+> 📋 **Notion 看板**: 所有任务已在 [Notion 数据库](https://app.notion.com/p/39ab3b0281c481e684d0dbc5ecd41805) 中，按 `Status` 分组即可看到 Kanban 视图。
 
-### Phase 1: 模块化 + Vite（3-5 天）🔴 最高优先级
+### Phase 1: 模块化 + Vite（3-5 天）🔴 最高优先级 — 15 任务 🔜 Todo
 
 | # | 任务 | 负责仓库 | 状态 |
 |---|------|----------|------|
@@ -356,3 +359,15 @@ repo-sync exec "uv run pytest"     # 全部测试
 | [Frontend-Refactoring-Plan](Frontend-Refactoring-Plan) | 前端重构详细计划 |
 | [Multi-Repo-Management](Multi-Repo-Management) | 多仓库管理工具方案 |
 | [Project-Dashboard](Project-Dashboard) | 👈 本页 — 项目管理总面板 |
+
+## 十、Notion 数据库
+
+🔗 **[Stargazing 项目任务板](https://app.notion.com/p/39ab3b0281c481e684d0dbc5ecd41805)** — 76 个任务
+
+| 视图 | 说明 |
+|------|------|
+| **Board (Kanban)** | 按 `Status` 分组：Done / In Progress / Todo / Backlog |
+| **Table** | 按 `Repository` 或 `Phase` 过滤，全字段可见 |
+| **Calendar** | 按截止日期排期（需要给任务加 Date 属性） |
+
+> 💡 在 Notion 桌面端打开，用 `Cmd/Ctrl + P` 快速搜索 "Stargazing 项目任务板"

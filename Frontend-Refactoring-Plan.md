@@ -1,6 +1,7 @@
 # 前端重构计划
 
-> **状态**: Draft · **日期**: 2026-07-11  
+> **状态**: Draft · **日期**: 2026-07-13  
+> 📋 **Notion 任务看板**: [Phase 1 的 15 个任务](https://app.notion.com/p/39ab3b0281c481e684d0dbc5ecd41805) 已在 Notion 中追踪 — 筛选 `Phase = Phase 1: 模块化+Vite`  
 > 完整版参见: [`docs/frontend_refactoring_plan.md`](https://github.com/StarGazer1995/stargazing-place-finder/blob/main/docs/frontend_refactoring_plan.md)
 
 ## 为什么需要重构？
